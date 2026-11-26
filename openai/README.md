@@ -6,4 +6,4 @@ By OpenAI. Paper and Lean by OpenAI.
 
 Links, comparisons and notes were prepared with AI assistance.
 
-The Lean shown here has 7 modules and 13 declarations.
+The Lean shown here has 7 modules and 17 declarations.

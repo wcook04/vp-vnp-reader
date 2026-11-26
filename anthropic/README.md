@@ -6,4 +6,4 @@ By Claude and Anthropic. Paper and Lean by Anthropic.
 
 Links, comparisons and notes were prepared with AI assistance.
 
-The Lean shown here has 40 modules and 144 declarations.
+The Lean shown here has 49 modules and 200 declarations.
