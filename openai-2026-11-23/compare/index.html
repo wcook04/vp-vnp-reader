@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare · VP vs VNP · OpenAI · November 23</title>
+    <meta
+      name="description"
+      content="VP and VNP are different, by OpenAI, read sentence by sentence beside its Lean."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="VP and VNP are different" />
+    <meta
+      property="og:description"
+      content="By OpenAI. Each phrase opens the Lean that states it."
+    />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="describedby" href="/vp-vnp-reader/openai-2026-11-23/llms.txt" type="text/plain" />
+    <meta name="author" content="Will Cook" />
+    <meta name="theme-color" content="#f8f0e2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1526" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/vp-vnp-reader/openai-2026-11-23/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("lx-theme");
+          if (stored === "light" || stored === "dark") document.documentElement.setAttribute("data-theme", stored);
+        } catch (e) {}
+      })();
+      // The paper's text waits, hidden but laid out, until its fonts (preloaded below) are in, or
+      // 100 ms at most, so a formula never paints in a fallback face and then shifts.
+      (function () {
+        var root = document.documentElement;
+        if (!document.fonts || !document.fonts.load) return;
+        root.classList.add("fonts-wait");
+        var done = function () {
+          root.classList.remove("fonts-wait");
+        };
+        setTimeout(done, 100);
+        document.addEventListener("DOMContentLoaded", function () {
+          Promise.all(["1em KaTeX_Main", "italic 1em KaTeX_Math", "1em 'STIX Two Text'"].map(function (face) {
+            return document.fonts.load(face);
+          })).then(done, done);
+        });
+      })();
+    </script>
+    <style>html.fonts-wait .paper{visibility:hidden}</style>
+    <link rel="stylesheet" href="/vp-vnp-reader/openai-2026-11-23/assets/reader-annotation-graph-77916134a13b.css">
+  <script type="module" crossorigin src="/vp-vnp-reader/openai-2026-11-23/assets/index-WU7lWumR.js"></script>
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/site-BVFpcqBj.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/figures-Dn5FCgXP.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/jsx-runtime-Bjm5rCo_.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/skeletonView-DO8XuIHW.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/theme-u9bMAo9a.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/lean-BVhKKavW.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/data-Dlv6g4cB.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/router-I59qMFHY.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/vpvnp-pair-CcvTl5dJ.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/papers-DLdcyuhs.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/siteName-B7SkitGO.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/TopBar-D1lI0hQZ.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/cite-DAphO5Sh.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/ties-C5sJemye.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/restore-DzcW-ru8.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/mainGoal-C3YZoGe2.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/aids-69oGqU44.js">
+  <link rel="stylesheet" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/figures-DV8vOBon.css">
+  <link rel="stylesheet" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/TopBar-BMrybaYF.css">
+  <link rel="stylesheet" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/index-BF7MUPpY.css">
+  <link rel="stylesheet" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/reader-content-C7FIMCIQ.css">
+<link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_Main-Bold-Cx986IdX.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_Main-Regular-B22Nviop.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_Math-Italic-t53AETM-.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/KaTeX_Size3-Regular-gV2CO0n9.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/source-sans-3-latin-wght-normal-Bo_j9asI.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/stix-two-text-latin-400-italic-BLib6pG4.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/stix-two-text-latin-400-normal-Dm29J5Fl.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/assets/stix-two-text-latin-500-normal-QKEzPprE.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/index.json" as="fetch" crossorigin /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/ComparePage-GhjbuSuR.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/site-BVFpcqBj.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/jsx-runtime-Bjm5rCo_.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/data-Dlv6g4cB.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/lean-BVhKKavW.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/router-I59qMFHY.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/papers-DLdcyuhs.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/useAlignment-CA8VoCWj.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/data-C_5MLJFF.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/resolve-CtYdAvio.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/tokenize-C5yNsREG.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/levels-CfoWWOp3.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/theme-u9bMAo9a.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/ties-C5sJemye.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/TheoremPlate-zada0CPU.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/figures-Dn5FCgXP.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/summary-61g3ORaF.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/documents-CXv6QFvA.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/purify.es-DeFAmBXK.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/author-DKxFWZKS.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/lazy-CJRyurgz.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/labels-DXlsYS1F.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/treeModel-Cj6Sy0bE.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/idle-D7aHkhmG.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/barLine-DrVEVLgi.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/TopBar-D1lI0hQZ.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/vpvnp-pair-CcvTl5dJ.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/siteName-B7SkitGO.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/StatementSlice-DSalvHaT.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/LeanBlock-DxrQWE1B.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/aids-69oGqU44.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/_virtual_site-facts-CE7u4KHJ.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/Fidelity-BrCFaUFQ.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/readerInput-IKKfhOwp.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/comparatorMark-BgDYVB9I.js" /><link rel="modulepreload" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/declTitle-XO2ImcaK.js" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/ComparePage-Dsrc4E90.css" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/TheoremPlate-C-GYymL2.css" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/figures-DV8vOBon.css" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/slice-FtnMEvve.css" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/TopBar-BMrybaYF.css" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/reader-content-C7FIMCIQ.css" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/reader-page-Dktp8P1j.css" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/katex-CV0WlWZ3.css" /><link rel="preload" as="style" crossorigin href="/vp-vnp-reader/openai-2026-11-23/assets/lean-DUH4GxIO.css" /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/discovery.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/overview.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/graph.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/summaries/nodes.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/records/nodes.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/records/sources.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/records/edges.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/records/evidence.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/openai-2026-11-23/edition/alignment.json" as="fetch" crossorigin /></head>
+  <body>
+    <div id="root"><div class="app"><header class="topbar">
+<a class="skip-link" href="#main">Skip to content</a>
+<a class="topbar__title" href="/vp-vnp-reader/openai-2026-11-23/" translate="no"><span class="topbar__title-text">VP vs VNP · OpenAI · November 23</span></a>
+<div class="topbar__right">
+<details class="site-menu"><summary class="control control--plain menu-toggle"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Menu</summary>
+<div class="site-menu__panel"><nav aria-label="Main"><p class="site-menu__label" id="static-read">Read</p><ul class="site-menu__list" aria-labelledby="static-read"><li><a class="readmenu__item" href="/vp-vnp-reader/openai-2026-11-23/">VP and VNP are different</a></li></ul><ul class="site-menu__list site-menu__routes"><li><a class="readmenu__item" href="/vp-vnp-reader/openai-2026-11-23/map/">Map</a></li><li><a class="readmenu__item" href="/vp-vnp-reader/openai-2026-11-23/compare/">Compare</a></li><li><a class="readmenu__item" href="/vp-vnp-reader/openai-2026-11-23/lean/">Lean index</a></li></ul></nav></div>
+</details>
+<a class="topbar__brand" href="https://wcook04.github.io/" rel="author" translate="no"><img src="/vp-vnp-reader/openai-2026-11-23/plectis.svg" alt="" width="22" height="22">Will Cook</a>
+</div>
+</header><main id="main" class="app__main"></main></div></div>
+    <noscript>
+      <p style="max-width: 40rem; margin: 4rem auto; font-family: Georgia, serif; line-height: 1.6">
+        The papers, the Lean beside them, the argument map and the comparisons on this site are drawn in the browser and need JavaScript. The paper and its Lean are in the repository under <code>instances/openai-2026-11-23/</code>.
+      </p>
+    </noscript>
+  </body>
+</html>

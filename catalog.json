@@ -1,0 +1,42 @@
+{
+ "schema": "library-catalog/2",
+ "papers": [
+  {
+   "id": "openai",
+   "title": "Circuit lower bounds for Hamiltonian cycle and the permanent",
+   "authors": [
+    "OpenAI"
+   ],
+   "href": "/vp-vnp-reader/openai/",
+   "here": true,
+   "sentence": "The paper states a quantitative degree-component border lower bound. The linked Lean establishes an exact eventual superpolynomial lower bound.",
+   "counts": {
+    "phrases": 0,
+    "statements": 0,
+    "lean": 0
+   },
+   "comparator": null,
+   "pages": [],
+   "search": "/vp-vnp-reader/_index/search/openai.json"
+  },
+  {
+   "id": "anthropic",
+   "title": "VP ≠ VNP over every field",
+   "authors": [
+    "Claude",
+    "Anthropic"
+   ],
+   "href": "/vp-vnp-reader/anthropic/",
+   "here": true,
+   "sentence": "The paper proves a superpolynomial lower bound over every field and extends it to approximating circuits.",
+   "counts": {
+    "phrases": 0,
+    "statements": 0,
+    "lean": 0
+   },
+   "comparator": null,
+   "pages": [],
+   "search": "/vp-vnp-reader/_index/search/anthropic.json"
+  }
+ ]
+}

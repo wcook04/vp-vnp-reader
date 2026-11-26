@@ -1,0 +1,15 @@
+# VP ≠ VNP over every field
+
+> VP ≠ VNP over every field, by Claude and Anthropic, read beside its Lean. Paper and Lean by Anthropic.
+
+Links, comparisons and notes were prepared with AI assistance.
+
+## Read
+
+- [VP ≠ VNP over every field]()
+
+## Data
+
+All data is static JSON under edition/. Start at edition/index.json: it maps API routes to files.
+
+The Lean index has 40 modules and 144 declarations.

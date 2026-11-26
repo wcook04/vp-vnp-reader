@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search · VP vs VNP · Anthropic</title>
+    <meta
+      name="description"
+      content="VP ≠ VNP over every field, by Claude and Anthropic, read sentence by sentence beside its Lean."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="VP ≠ VNP over every field" />
+    <meta
+      property="og:description"
+      content="By Claude and Anthropic. Each phrase opens the Lean that states it."
+    />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="describedby" href="/vp-vnp-reader/anthropic/llms.txt" type="text/plain" />
+    <meta name="author" content="Will Cook" />
+    <meta name="theme-color" content="#f8f0e2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1526" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/vp-vnp-reader/anthropic/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("lx-theme");
+          if (stored === "light" || stored === "dark") document.documentElement.setAttribute("data-theme", stored);
+        } catch (e) {}
+      })();
+      // The paper's text waits, hidden but laid out, until its fonts (preloaded below) are in, or
+      // 100 ms at most, so a formula never paints in a fallback face and then shifts.
+      (function () {
+        var root = document.documentElement;
+        if (!document.fonts || !document.fonts.load) return;
+        root.classList.add("fonts-wait");
+        var done = function () {
+          root.classList.remove("fonts-wait");
+        };
+        setTimeout(done, 100);
+        document.addEventListener("DOMContentLoaded", function () {
+          Promise.all(["1em KaTeX_Main", "italic 1em KaTeX_Math", "1em 'STIX Two Text'"].map(function (face) {
+            return document.fonts.load(face);
+          })).then(done, done);
+        });
+      })();
+    </script>
+    <style>html.fonts-wait .paper{visibility:hidden}</style>
+    <link rel="stylesheet" href="/vp-vnp-reader/anthropic/assets/reader-annotation-graph-77916134a13b.css">
+  <script type="module" crossorigin src="/vp-vnp-reader/anthropic/assets/index-CsOODe0C.js"></script>
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/site-Bg4euRf0.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/figures-CRJISm29.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/jsx-runtime-DBDFBuhw.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/skeletonView-CDUo2Kvi.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/theme-DPsSDgl7.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/lean-CRBaFCMQ.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/data-CcbfMh6M.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/router-CXnsxTep.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/vpvnp-pair-CPzIdJ2G.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/papers-DlWhYFZI.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/siteName-C4SWzXRx.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/TopBar-4KyaSrpr.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/cite-DCW77XtU.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/ties-e_SSirUe.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/restore-CxHdVQEn.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/mainGoal-o52B5FaQ.js">
+  <link rel="modulepreload" crossorigin href="/vp-vnp-reader/anthropic/assets/aids-BWbHx8i4.js">
+  <link rel="stylesheet" crossorigin href="/vp-vnp-reader/anthropic/assets/figures-DV8vOBon.css">
+  <link rel="stylesheet" crossorigin href="/vp-vnp-reader/anthropic/assets/TopBar-BMrybaYF.css">
+  <link rel="stylesheet" crossorigin href="/vp-vnp-reader/anthropic/assets/index-BHcYNuNN.css">
+  <link rel="stylesheet" crossorigin href="/vp-vnp-reader/anthropic/assets/reader-content-6vsnHDvY.css">
+<link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_Main-Bold-Cx986IdX.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_Main-Regular-B22Nviop.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_Math-Italic-t53AETM-.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/KaTeX_Size3-Regular-gV2CO0n9.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/source-sans-3-latin-wght-normal-Bo_j9asI.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/stix-two-text-latin-400-italic-BLib6pG4.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/stix-two-text-latin-400-normal-Dm29J5Fl.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/assets/stix-two-text-latin-500-normal-QKEzPprE.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/index.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/discovery.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/overview.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/graph.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/summaries/nodes.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/records/nodes.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/records/sources.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/records/edges.json" as="fetch" crossorigin /><link rel="preload" href="/vp-vnp-reader/anthropic/edition/records/evidence.json" as="fetch" crossorigin /></head>
+  <body>
+    <div id="root"><div class="app"><header class="topbar">
+<a class="skip-link" href="#main">Skip to content</a>
+<a class="topbar__title" href="/vp-vnp-reader/anthropic/" translate="no"><span class="topbar__title-text">VP vs VNP · Anthropic</span></a>
+<div class="topbar__right">
+<details class="site-menu"><summary class="control control--plain menu-toggle"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Menu</summary>
+<div class="site-menu__panel"><nav aria-label="Main"><p class="site-menu__label" id="static-read">Read</p><ul class="site-menu__list" aria-labelledby="static-read"><li><a class="readmenu__item" href="/vp-vnp-reader/anthropic/">VP ≠ VNP over every field</a></li></ul><ul class="site-menu__list site-menu__routes"><li><a class="readmenu__item" href="/vp-vnp-reader/anthropic/map/">Map</a></li><li><a class="readmenu__item" href="/vp-vnp-reader/anthropic/compare/">Compare</a></li><li><a class="readmenu__item" href="/vp-vnp-reader/anthropic/lean/">Lean index</a></li></ul></nav></div>
+</details>
+<a class="topbar__brand" href="https://wcook04.github.io/" rel="author" translate="no"><img src="/vp-vnp-reader/anthropic/plectis.svg" alt="" width="22" height="22">Will Cook</a>
+</div>
+</header><main id="main" class="app__main"></main></div></div>
+    <noscript>
+      <p style="max-width: 40rem; margin: 4rem auto; font-family: Georgia, serif; line-height: 1.6">
+        The papers, the Lean beside them, the argument map and the comparisons on this site are drawn in the browser and need JavaScript. The paper and its Lean are in the repository under <code>instances/anthropic/</code>.
+      </p>
+    </noscript>
+  </body>
+</html>

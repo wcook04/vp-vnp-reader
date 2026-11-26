@@ -1,0 +1,15 @@
+# Circuit lower bounds for Hamiltonian cycle and the permanent
+
+> Circuit lower bounds for Hamiltonian cycle and the permanent, by OpenAI, read beside its Lean. Paper and Lean by OpenAI.
+
+Links, comparisons and notes were prepared with AI assistance.
+
+## Read
+
+- [Circuit lower bounds for Hamiltonian cycle and the permanent]()
+
+## Data
+
+All data is static JSON under edition/. Start at edition/index.json: it maps API routes to files.
+
+The Lean index has 7 modules and 13 declarations.

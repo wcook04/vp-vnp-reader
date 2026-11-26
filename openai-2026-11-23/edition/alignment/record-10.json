@@ -1,0 +1,1 @@
+{"short":"The hinge and the wire budget","lean":[],"statements":[{"paper":"short","role":"explanation","start_byte":10885,"end_byte":10971,"anchor":"hinge","at":"b10885-10971","section":"The hinge","heading_id":null,"lean_source":"statement","markdown":"A bit tensor network has arbitrary local tables. Joining ports sums over a shared bit;","lean":[]}]}

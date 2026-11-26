@@ -1,0 +1,1 @@
+{"short":"Cartier extraction in the paper","lean":[],"statements":[{"paper":"short","role":"explanation","start_byte":36210,"end_byte":36262,"anchor":"cartier-extraction","at":"b36210-36262","section":"Reading a boundary value with residues","heading_id":null,"lean_source":"statement","markdown":"**Lemma 5.2.** For $f\\in E[X_1,\\ldots,X_h,t,t^{-1}]$","lean":[]}]}

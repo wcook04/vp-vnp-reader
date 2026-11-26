@@ -1,0 +1,31 @@
+VP versus VNP reader backend
+
+This project reproduces material from these Apache 2.0 sources:
+- Claude (Anthropic), VP ≠ VNP over every field, paper and Lean sources.
+  Copyright 2026 Anthropic, PBC. See sources/anthropic/LICENSE and
+  sources/anthropic/NOTICE.
+- OpenAI, VP and VNP are different (November 23, 2026), paper, TeX and
+  Lean sources. See sources/openai/LICENSE and scope.md.
+- OpenAI, Circuit lower bounds for Hamiltonian cycle and the permanent
+  (November 24, 2026), paper and TeX. See sources/openai-nov24/LICENSE
+  and scope.md.
+
+The Markdown reading copies and cropped figure images reproduce those
+manuscripts. The Anthropic text is transcribed from its PDF. The OpenAI text
+is converted from its TeX. See docs/backend.md for changes to reading order.
+
+PDF coordinates, the approach to Lean line lookup, and the repository layout
+check adapt Lean Exposition at 7905bccf5018e756744bad340e8cb53046ec45c4.
+The static reader uses Lean Exposition's Library at
+8db7c51254059277ee658831e540ad554a95700b. The preview carries its license
+and notice alongside the generated site.
+Lean source-coordinate routines
+come from Will Cook's Zeta Proof Reader, which adapted Quantum Proof Reader
+at 3f097e0. The Apache 2.0 license appears in LICENSE.
+Text highlight segmentation and PDF landmark selection follow Quantum Proof
+Reader at 3facd51.
+
+Proofs & Reasons published the compiled Lean archives, verification report
+and dependency exports referenced in sources/manifest.json. Its data is
+downloaded from that project. This repository records source coordinates
+and dependency references derived from those exports.

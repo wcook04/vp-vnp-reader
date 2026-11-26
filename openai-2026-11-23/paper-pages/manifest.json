@@ -1,0 +1,12 @@
+{
+  "short": {
+    "files": {
+      "176": "paper-176.webp",
+      "352": "paper-352.webp"
+    },
+    "height": 456,
+    "pdf": "instances/openai-2026-11-23/papers/short/paper.pdf",
+    "pdf_sha256": "sha256:a5c07d8591d5d5cd93620c429e4ba4f9e86cf0ff5b6c3a5f213d36edcd94e811",
+    "width": 352
+  }
+}

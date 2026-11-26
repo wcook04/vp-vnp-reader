@@ -1,0 +1,12 @@
+{
+  "short": {
+    "files": {
+      "176": "paper-176.webp",
+      "352": "paper-352.webp"
+    },
+    "height": 498,
+    "pdf": "instances/anthropic/papers/short/paper.pdf",
+    "pdf_sha256": "sha256:882f5eefb1e067cc8c99ddfe660c10d1d67f9fcee7b69364bd0bab06c0c1f97c",
+    "width": 352
+  }
+}
