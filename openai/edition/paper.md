@@ -25,19 +25,19 @@ Here $\mathrm{HC}_N$ and $\mathrm{Per}_N$ are forms of degree $N$ in the entries
 
 For a form $f$ of degree $D$, its *degree-component border size* $\underline L_F^{[D]}(f)$ is the least $s$ such that $f$ belongs to the Zariski closure, over $\overline F$, of the degree-$D$ components of outputs of circuits with at most $s$ gates. Each gate performs one binary addition, subtraction or multiplication. Variables and scalar inputs are free, and intermediate polynomials may have arbitrary degree. We work with formal polynomials, including over finite fields. Since this model permits limits as well as arbitrary output components in other degrees, Theorem 1.1 applies in particular to exact circuits and to ordinary border complexity.
 
-## Valiant’s complete polynomials
+## 1.1 Valiant’s complete polynomials
 
 Valiant’s class $\mathsf{VP}$ consists of polynomial families of polynomially bounded degree and variable count computed by polynomial-size arithmetic circuits. The class $\mathsf{VNP}$ allows, in addition, a sum over all assignments to polynomially many auxiliary bits. Efficient verification of a cover, followed by multiplication of its edge weights, puts both families in $\mathsf{VNP}$. Hamiltonian cycle is complete for $\mathsf{VNP}$ over every field, and the permanent is complete outside characteristic two. Every family in $\mathsf{VNP}$ can therefore be obtained by substituting variables and constants in the respective complete polynomial of polynomially larger order \[10, 55, 57\]. This algebraic use of projections is distinct from the counting complexity of evaluating a permanent on a matrix of zeros and ones \[56\].
 
 In particular, $\mathsf{VNP}$ is not contained in border $\mathsf{VP}$ over any field (see \[11, Conjecture 7.5\]). The companion paper on Valiant’s hierarchy separates $\mathsf{VP}$ from $\mathsf{VNP}$ with a polynomial attached to a square grid \[45\]. The bound in Theorem 1.1 gives a larger exponent for two classical complete families and holds at every sufficiently large order. It is already attained on sparse graphs. For Hamiltonian cycle one can retain at most three incoming and three outgoing edges per vertex, and for the permanent one can retain at most three entries per row and per column (Corollary 3.5).
 
-## Earlier lower bounds
+## 1.2 Earlier lower bounds
 
 For exact computation of $\mathrm{Per}_N$ over $\mathbb C$, an earlier lower bound of $\Omega(N^2\log\log N)$ counts binary arithmetic gates and allows arbitrary depth and reuse of intermediate results \[41, Chapter 5, Theorem 1.1\]. Under restrictions on the circuit, much larger bounds were known. Jerrum and Snir proved exponential monotone circuit lower bounds for both Hamiltonian cycle and the permanent \[28, Sections 4.3 and 4.4\]. Raz proved superpolynomial multilinear formula lower bounds for the permanent and the determinant \[49\]. Raz and Yehudayoff obtained bounds exponential in a positive power of $N$ for both polynomials at fixed depth in multilinear circuits \[50\]. Depth alone can also force superpolynomial size, even for iterated matrix multiplication \[5, 23, 33\].
 
 A related question in geometric complexity theory \[38\] asks how large an affine-linear matrix must be for its determinant to equal a given polynomial, or to approach it coefficientwise. For the permanent, Mignon and Ressayre proved a quadratic lower bound on the matrix order in characteristic zero \[37\], and Cai, Chen and Li obtained a quadratic bound in odd characteristic \[13\]. Landsberg, Manivel and Ressayre proved a quadratic bound allowing limits over $\mathbb C$ \[31\]. The corresponding cubic bound over $\mathbb C$ \[42\] has since been extended to each fixed odd characteristic \[51\]. A determinant of order $m$ with affine-linear entries in $N^2$ variables has a division-free circuit of size polynomial in $m$ and $N$ \[4\]. Consequently Theorem 1.1 gives the same superpolynomial lower bound on matrix order, up to the absolute constant in the exponent, for Hamiltonian cycle in every characteristic and for the permanent outside characteristic two.
 
-## How the lower bound is proved
+## 1.3 How the lower bound is proved
 
 Both proofs construct a hard polynomial as a weighted sum over assignments accepted by a small Boolean verifier. Completeness then transfers the bound to Hamiltonian cycle and the permanent. The choice of witness turns on a property of the field characteristic that comes from the geometry of tensors \[44\].
 
@@ -65,33 +65,36 @@ A border circuit poses a further problem. A coefficient that has a finite bounda
 
 # Contents
 
-- 1. Introduction (PDF p. 1)
-- 2. Tensor prices and wire distances (PDF p. 6)
-- Part I. One placement for all balanced cuts (PDF p. 10)
-- 3. From balanced cuts to circuit lower bounds (PDF p. 10)
-- 4. A logarithmic lower bound for the Poincaré constant (PDF p. 16)
-- 5. Observable entropy (PDF p. 19)
-- 6. Products inside a class of Hadamard spaces (PDF p. 22)
-- 7. Simultaneous savings for balanced cuts (PDF p. 30)
-- 8. Exterior tensors at a prescribed placement (PDF p. 36)
-- 9. From prices to flags (PDF p. 38)
-- 10. Approaching the star bound (PDF p. 46)
-- 11. Packing the exterior tensor (PDF p. 49)
-- Part II. Compression and counting (PDF p. 54)
-- 12. A signed counting tensor (PDF p. 54)
-- 13. Compression from ports (PDF p. 56)
-- 14. Two public clocks for counting computations (PDF p. 58)
-- 15. Hardness of batches (PDF p. 63)
-- 16. Counting the coefficients of a formal circuit (PDF p. 64)
-- 17. A curve through the prescribed coefficients (PDF p. 67)
-- 18. Reading a boundary value with residues (PDF p. 71)
-- 19. From the boundary value to the circuit lower bound (PDF p. 75)
+| | |
+| :--- | ---: |
+| 1 Introduction | 1 |
+| 2 Tensor prices and wire distances | 6 |
+| **I One placement for all balanced cuts** | 10 |
+| 3 From balanced cuts to circuit lower bounds | 10 |
+| 4 A logarithmic lower bound for the Poincaré constant | 16 |
+| 5 Observable entropy | 19 |
+| 6 Products inside a class of Hadamard spaces | 22 |
+| 7 Simultaneous savings for balanced cuts | 30 |
+| 8 Exterior tensors at a prescribed placement | 36 |
+| 9 From prices to flags | 38 |
+| 10 Approaching the star bound | 46 |
+| 11 Packing the exterior tensor | 49 |
+| **II Compression and counting** | 54 |
+| 12 A signed counting tensor | 54 |
+| 13 Compression from ports | 56 |
+| 14 Two public clocks for counting computations | 58 |
+| 15 Hardness of batches | 63 |
+| 16 Counting the coefficients of a formal circuit | 64 |
+| 17 A curve through the prescribed coefficients | 67 |
+| 18 Reading a boundary value with residues | 71 |
+| 19 From the boundary value to the circuit lower bound | 75 |
+| References | 76 |
 
 # 2. Tensor prices and wire distances
 
 A tensor network supplies a coefficient array by sending labels along wires and contracting tensors at their endpoints. A price assigns a number to the array once its indices have been placed at sites. Local linear maps can only decrease that number, and the prices of independent wires add. Thus the wires in a network must together pay at least the price of its output. We will also need the cost of two operations on a network, moving an output index and summing several possible supplies. Throughout this section and Part I, we use natural logarithms for prices. This multiplies the base-two prices of \[44\] by $\log 2$ and preserves the units of wire distance.
 
-## Local maps, placements and limits of tensors
+## 2.1 Local maps, placements and limits of tensors
 
 Fix a field $K$ and a finite set $J$ of at least two sites. A *restriction* acts on a tensor by a linear map at each site (or by precomposition when the tensor is viewed as a multilinear form). Two operations combine tensors on $J$. The tensor product groups the corresponding factors at each site. The direct sum places the two tensors in disjoint blocks of the local spaces. Up to mutual restriction, these operations form the tensor semiring in Strassen’s asymptotic spectrum \[53\].
 
@@ -140,7 +143,7 @@ where $A$ is the set of occupied sites. Dividing by $h$ and letting $h\to\infty$
 
 For a network with fixed output sites, applying its local coefficient tables to the product of its wire tensors supplies the output by restriction. The sum of the wire prices therefore bounds the output price, including in a limit at the same format. If a network shares one label across several sites, its contribution is the corresponding diagonal price. Equation (2.2) gives the same charge for the common label selecting a summand.
 
-## The spaces of wire distances
+## 2.2 The spaces of wire distances
 
 A Hadamard space is a complete geodesic $\operatorname{CAT}(0)$ space. Every spectral space extends isometrically to a Hadamard spectral space that preserves its prices. The price of a nonzero tensor is convex as its indices move simultaneously along constant-speed geodesics. Three operations preserve spectral realizability. One can rescale the metric and all prices by a common positive factor, pass to a closed convex subspace, or take a pointed ultralimit \[44, Theorem 4.3, Proposition 3.3 and Section 2.3\]. For an ultralimit, Equation (2.1) bounds the price on bounded configurations and ensures independence of the representing sequences.
 
@@ -148,7 +151,7 @@ Let $\mathcal X_\chi$ denote the class of Hadamard spaces admitting spectral pri
 
 A class of metric spaces *admits ports* if regular multigraphs of a single positive degree and unbounded orders satisfy a uniform Poincaré inequality for squared distances in all its spaces, as in Section 1. We allow symmetric nonnegative integral arc counts of the given row sum, including diagonal entries. The condition for $\mathcal X_\chi$ is precisely port admission by $\chi$ \[44, Definition 11.1\]. Taking a metric quotient, duplicating sites, or rescaling their distances preserves the inequality.
 
-## The cost of sharing the summand index
+## 2.3 The cost of sharing the summand index
 
 The balanced-cut decomposition in Part I will have at most $2^d$ summands for $d$ row sites in a unit ball. By Equation (2.2), the charge for choosing the summand depends on the diagonal rate of the row sites. The tree bound can grow linearly in the number of sites. In the spaces we use, the following estimate reduces this growth to the square root of its logarithm.
 
@@ -249,7 +252,7 @@ An entry of $T_d$ is computable in time polynomial in $w$, uniformly in $d$.
 
 To prove Theorem 3.1, we extract a sum of low-rank tensors from a small circuit. The cut on which a summand has low rank can vary with the summand. We place the rows once and bound the cost of every summand at those same sites. A second estimate gives an explicit tensor whose price exceeds the total cost of this sum unless the circuit is large. We use natural logarithms for prices.
 
-## Balanced cuts in a circuit
+## 3.1 Balanced cuts in a circuit
 
 A bipartition of $[d]$ is *balanced* if each side has at least $d/3$ rows. The matrix of a tensor on such a cut has rows indexed by the choices on one side and columns indexed by the choices on the other. Its rank is the least number of products across the cut whose sum is the tensor. Allowing the cut to vary over all nontrivial bipartitions in such a sum gives Naslund’s partition rank \[39\]. A related lower bound for multiplicative complexity uses products across three blocks of sizes $d-2,1,1$ \[7\]. A product on one cut can have large matrix rank on another, which limits the information from testing a single flattening (see \[20\] for barriers to matrix-rank methods). Here the balanced-gate argument of arithmetic depth reduction \[58\] ensures that each product can use a balanced cut.
 
@@ -261,7 +264,7 @@ Expand the full-set output into parse trees. In each tree follow the selected br
 
 Group the trees by their stopping gate. Any parse below that gate fits each context in the group, since the path choice uses only the row sets and branches above it. The other factors in the context use the complementary rows. Summing the group thus gives one product across its cut, with the signs of differences included in the expansion. Collect products from gates with the same cut to obtain the rank bound. Extracting these coefficients from the degree-$d$ component is a linear map, so the decomposition gives the asserted containment after taking closures. ◻
 
-## Two price estimates at one placement
+## 3.2 Two price estimates at one placement
 
 Work over an uncountable algebraically closed extension $K$ of $\overline F$. A lower bound over $K$ descends to $F$. For each circuit architecture the coefficient map is polynomial in the constants, and the kernel of its pullback on coordinate rings commutes with scalar extension. There are finitely many architectures at a fixed format and size.
 
@@ -343,7 +346,7 @@ $$
 
 and the same bound for $f_{T^{\otimes h}}$ over $F$. The entry algorithm and the side bounds follow from Theorem 11.2. ◻
 
-## From the explicit tensor to complete polynomials
+## 3.3 From the explicit tensor to complete polynomials
 
 *Proof of Corollary 3.2.* The construction in Theorem 11.2 pads the row alphabets of $T_d$ with zeros to the predetermined size $q_0(d)=2^{\lceil C'w\rceil}$ for a fixed absolute integer $C'$. For a variable budget $n$, take the largest even $d$ with $d q_0(d)\le n$. Maximality gives $n<(d+2)q_0(d+2)$, and increasing $d$ to $d+2$ changes $w$ by at most a constant factor. Thus $w=\Theta(\log n)$ and $d=\Theta(\log n/(\log\log n)^{3/2})$. At $h=1$, Theorem 3.1 gives
 
@@ -358,7 +361,7 @@ For uniform $\mathsf{VNP}$ membership, guess the address of one variable in each
 
 The completeness projections of Valiant \[10, 55\] transfer the lower bound to the two cycle polynomials. We give the weighted verifier construction here because Part II also needs control of degrees and of the arcs carrying variables.
 
-### Preserving the variables in completeness projections
+### 3.3.1 Preserving the variables in completeness projections
 
 We use an explicit form of Valiant’s completeness reductions \[55\] to control the order of the graph and the placement of the variables. A *weighted Boolean verifier* is a circuit of fixed bounded fan-in that takes Boolean guesses, tests acceptance, and computes a list of output bits. Each listed bit has a weight in $F$ or a variable weight. The verifier sums, over accepted guesses, the product of the weights of the listed bits that are true. Each variable occurs once in the list. Let $s$ count guesses, gates, wires and listed bits.
 
@@ -572,7 +575,7 @@ $$
 
 Combine (5.5) and (5.6) and divide by $mr$. Let $r\to\infty$ with $m$ fixed. The lamp-address contribution tends to zero, and $k/r\to h/4$. Next let $m\to\infty$ to remove $M_0/m$. As $T/(mr)\to 2\beta$ in the first limit, this proves the theorem. ◻
 
-## Conditional entropy of weighted edge laws
+## 5.1 Conditional entropy of weighted edge laws
 
 For a graph with weighted edges, the demanded pairs and the physical edges can have different vertex marginals. Symmetrize each pair law and add suitable holding steps. The resulting walks have a common stationary law and both squared energies are halved. Applying Theorem 5.1 with the identity labeling then bounds the one-step demand entropy.
 
@@ -598,7 +601,7 @@ The proof works with finite configurations. A *table* on $A$ is the array of dis
 
 Call a table $d$ on $A$ *power-realizable* if for every $s\ge1$ the table on $A^s$ with squared distances $\sum_{i=1}^s d(a_i,b_i)^2$ is allowed. We first show that no fixed-degree family of unbounded order can expand on all power-realizable tables. The entropy obstruction supplies grids of words with large pair variance per coordinate. Averaging pairs of slices makes these grids flat in the limit. In a flat grid several coordinates can still move in a common Euclidean direction. Lemma 6.2 separates that motion from a power-realizable table. If the Euclidean part satisfies a proposed bound on $V/E_G$, a profile violating that bound must violate it on the power-realizable part. We extend these tables to entire Hadamard spaces and use minimality to pass from powers of one table to products of two different tables.
 
-## Flat grids and extraction of powers
+## 6.1 Flat grids and extraction of powers
 
 A change in one coordinate and a change in a disjoint block trace the four sides of a quadrilateral. For four points in cyclic order $(a,b,e,c)$, write $\Delta$ for the sum of the four squared sides minus the sum of the two squared diagonals. The squared midpoint inequality gives $\Delta\ge0$ and
 
@@ -658,7 +661,7 @@ This formula satisfies the parallelogram identity on disjoint changes, so we may
 
 Set $v_o=0$ at one reference letter. For each original coordinate and each letter $a\ne o$, adjoin $M$ intervals directed from $a$ to $o$. When that coordinate reads $a$, use parameter $1/M$ on its $M$ intervals for $a$ and zero on the others. Relative to the zero-parameter settings, the auxiliary increment is the negative of the original word’s vector. Thus the shared term vanishes between any two words. At fixed $s$ the total residual cost of the auxiliary changes is $O(1/M)$, since $O(M)$ intervals change by $1/M$. Closedness as $M\to\infty$ realizes the table with squared distances $\sum_{i=1}^s\rho(a_i,b_i)^2$ on $A^s$. In particular $\rho$ is a pseudometric. ◻
 
-## The graph obstruction on power-realizable tables
+## 6.2 The graph obstruction on power-realizable tables
 
 **Lemma 6.3.** If $\mathcal C$ has no ports, no fixed-degree graph family of unbounded order has a common Poincaré bound on its power-realizable tables.
 
@@ -697,7 +700,7 @@ The smoothed system is therefore a competitor in the minimization. Every varianc
 
 Take $n$ sufficiently large that $h>C_0$. Since $V_1\ge h$ and the expected $G$-energy is at most one, the one-coordinate table $d$ satisfies $V(d)>C_0E_G(d)$ with positive probability. Some compact subset of that event still has positive probability. Lemma 6.2 decomposes one table in this subset into squared distances of a power-realizable table and a Euclidean table. Both satisfy the comparison with constant $C_0$. Adding their inequalities gives the same comparison for $d$, a contradiction. ◻
 
-## Midpoint extensions and minimality
+## 6.3 Midpoint extensions and minimality
 
 To find a subclass of spaces using only power-realizable tables, we must enlarge each such table to a complete convex space. Restrictions, repeated labels, positive rescalings and coordinatewise limits preserve power-realizability. The issue is adding midpoints. For the midpoint of $a,b$ we know the two half lengths in advance. Its distances to the other labels must be chosen consistently across every power.
 
@@ -765,7 +768,7 @@ To prove Lemma 7.2, we encode a word as the increment of one lamp. A layout rep
 
 Applying Theorem 5.1 to the lamp graph gives a placement in which changing an unprepared lamp has large mean squared length. We compare this change with a path that first prepares the reports and then makes the same increment. The difference in lengths forces the row barycenters to separate. The tangent cone at their barycenter turns separation into the first-order saving, and a product of cones realizes the saving for all layouts at once.
 
-## Identifying a word from its reports
+## 7.1 Identifying a word from its reports
 
 A uniform letter of $X$ contains $m$ bits of information, and a layout reads one binary digit from it. We use batches of letters. At each stage a report conveys about half a bit per letter in the batch. A fixed map sends the batch to a shorter one whose distribution, given a typical report, is close to uniform.
 
@@ -794,7 +797,7 @@ A *chart* is a list $\theta=(\ell_1,\ldots,\ell_P)$ of layouts, one for each bat
 
 2.  If all reports are typical, at most $2^{8\delta S}$ initial words give these reports. Guess the last batch at cost at most $3\delta S$ bits and work backwards. Each fiber then costs at most $1+5\delta r_a/4+m$ bits. The claimed bound follows from $R\le2S$ and $P(m+1)\le\delta S$.
 
-## The lamp graph and its placement
+## 7.2 The lamp graph and its placement
 
 Identify $X^r$ with a cyclic group $A$ of order $2^S=n^r$ by any bijection, so that each word is a possible increment. A state $(g,\theta,h)$ consists of an array $g\in A^M$ of lamp values, a chart $\theta$, and $R$ report bits $h=(h_1,\ldots,h_P)$. For each chart and report, the associated list consists of the initial words whose successive batches give exactly those reports. The graph has the following reversible edges. The cost of an edge is a bound on its *squared* length.
 
@@ -823,7 +826,7 @@ We verify the coding hypothesis with an absolute $C_0$. Encode the initial full 
 At the next lamp move first correct the decoder’s copy. A discrepancy of Hamming weight $D$ costs at most $1-D\log\delta-(R-D)\log(1-\delta)
 =O(1+\delta R+D\log(1/\delta))$ bits by a prefix code for independent Bernoulli discrepancies. The sum of the values $D$ over the path is at most the number of single flips, since corrections refresh the copy and resets overwrite the corresponding entries. The remaining data are the lamp address and either the whole increment or its signed index on the current list. Taking $\delta S\ge1+\log M$, the list bound pays for these data at each cheap move. The accumulated description length is at most an absolute constant times the accumulated unpadded move costs plus the length of the path and the initial description. If several moves realize an observed transition, sample the move conditionally from the edge law defining that transition. Each such description decodes to the correct array sequence, and its expected physical cost is the one charged by $E_\alpha$. Taking the stationary expectation, dividing by path length and taking the limit bounds the entropy rate by $C_0E_\alpha$. In this estimate $C_0$ is independent of $\delta$. Thus $M$ may be fixed absolutely, and $K_\delta$ then made large enough for the address bound.
 
-## Changing one lamp through the batches
+## 7.3 Changing one lamp through the batches
 
 Let $p(g,\theta,h)$ be the placement furnished by Lemma 7.3. For a fixed sequence $y=(y_1,\ldots,y_P)$ of batches take independent layouts with the given law, let $h_a=F_{a,\ell_a}(y_a)$, and average the point $p(g,\theta,h)$ by successive Cartan barycenters in the order $\ell_P,\ell_{P-1},\ldots,\ell_1$. Call the result $T(g,y)$. Each average holds all earlier layouts fixed. This order allows us to replace a batch after revealing only the preceding reports. Barycenters contract mean distance under any coupling \[54\], hence also root-mean-square distance.
 
@@ -867,7 +870,7 @@ $$
 
 Choose $\delta$ sufficiently small compared with $c_1^2$, and then $K_\delta$ sufficiently large. Since $\sum_a\sqrt{r_a}\le C m\sqrt r$ and $S=rm$, this gives $J\ge c/\sqrt m$. Choosing a placement within a factor two of the supremum proves Lemma 7.2.
 
-## From barycenters to directions
+## 7.4 From barycenters to directions
 
 *Proof of Theorem 7.1.* We first normalize the mean squared row norm to one. Given a distribution on layouts, take the points of Lemma 7.2, put $p=\operatorname{bar}_i u_i$, and set $\sigma^2=n^{-1}\sum_i d(p,u_i)^2$. The triangle inequality gives $\sigma\ge c/(2\sqrt m)$. In the completed tangent cone at $p$ take
 
@@ -935,7 +938,7 @@ A single column at a unit site has threshold rank $p_i(s)=(1+e^{s-\theta_i})^{-1
 
 For priced columns we can construct an event of dimension $p_i(s)$ for each column. Intersection dimensions give a probability law for each *pair* of events. These laws need not extend to a joint law for all the events, so in general we cannot sample a subset $I$ and count its members. Section 9 inserts event indicators one at a time and shows how the resulting count bounds the Vandermonde rank from below. Section 10 uses the centered sites and the evenly spaced biases to control the second moment of this count over insertion orders. This gives one choice of columns with small integrated rank loss.
 
-## Exterior price rules
+## 8.1 Exterior price rules
 
 We record the properties of the exterior value that underlie the threshold rank. First, the supremum in (8.1) is a limit. Split the copy indices into blocks of lengths $\ell_1,\ell_2$ and fix a maximizing sector in each block. Wedge the two inputs locally at every supplier. The sector of the combined system then restricts to the product of the two sectors. The sign for moving the blocks past one another is constant on the fixed degrees. Hence the unnormalized maxima are superadditive. They are bounded above by $O(\ell)$ by transport, and spanning gives a nonzero sector. Fekete’s lemma now yields the limit. Reordering suppliers also changes each sector only by a scalar sign. For the full exterior form this sign can depend on the degrees of the inputs.
 
@@ -958,7 +961,7 @@ Theorem 8.1 asks for a matrix whose columns nearly attain their combined star b
 
 We first recover a dimension for sums, intersections, and images of formal subspaces from these threshold measurements. The subspaces for one site, ordered by bias, then form a flag. Intersecting the levels of two flags gives them a pair law. Successively combining pairs of flags will provide a count of the columns available at a threshold. Lemma 9.4 gives a lower bound on the rank of Vandermonde columns by the expected count truncated at the number of rows, up to arbitrarily small error. One matrix realizes this bound at any prescribed finite set of thresholds.
 
-## Threshold rank
+## 9.1 Threshold rank
 
 Let $Y$ be a Hadamard cone with tip $0$, and let $K$ be an infinite field. A *supplier* in a finite-dimensional $K$-space $E$ is a triple $(A,y,\theta)$ with $A\subseteq E$ a subspace, $y\in Y$ a site and $\theta\in\mathbb R$ a bias. Call $(y,\theta)$ its label. A list spans if its supplied subspaces span $E$. The exterior value in (8.1) assigns a finite number $\lambda_E(L)$ to each spanning list $L$. In this section we may use any such value with the following properties.
 
@@ -1001,7 +1004,7 @@ After the shift by $s$, the root absorbs every supplier of nonpositive bias as i
 
 A single column illustrates what changes away from the tip. For the exterior price, let $E=K$ and put the column at a site of radius $u>0$ with bias $\theta$. The two-supplier exterior pairing, computed below, gives $\lambda_L(s)=s+u\log(1+e^{(\theta-s)/u})$. Thus $r_E(L-s)=(1+e^{(s-\theta)/u})^{-1}$. At the bias tie the column supplies half a dimension. To combine such fractional contributions we need a dimension calculus that can also measure their overlaps.
 
-## Dimension of subspace expressions
+## 9.2 Dimension of subspace expressions
 
 Introduce a formal space $X$ of normalized dimension one and a symbol $U_j$ for the subspace supplied by label $j$. The unrestricted label $(0,1)$ designates $X$ itself. At that label a supplier of $A$ has rank $\dim A$ by the tip calculation. For a scalar matrix $B$ with labeled columns write $r(B)$ for the threshold rank in its output space, using one supplier per label with subspace the span of its columns.
 
@@ -1063,7 +1066,7 @@ $$
 
 We identify expressions $U,V$ if $U\cap V$ and $U+V$ have the same dimension. For nested expressions of equal dimension, adjoining a third expression by sum or intersection preserves equality of dimension by (9.3). The same holds for direct sums and scalar images by Proposition 9.2. These observations, applied through $U+V$, give transitivity and allow equivalent expressions to be substituted in subsequent linear constructions. Now specialize to the subspace symbols of a single site $y$. If $\theta\le\theta'$, adding the lower-bias supplier to the higher one leaves its rank unchanged. Thus $U_{y,\theta}+U_{y,\theta'}$ is equivalent to $U_{y,\theta'}$. For any finite list of biases their cumulative sums give universally nested representatives. Likewise, in the pair of labels $(y,\theta),(ty,t\theta)$ we can dilate one label until they agree and merge the pair. Its sum then has the same dimension as each member. Hence $U_{ty,t\theta}$ and $U_{y,\theta}$ are equivalent for every $t>0$.
 
-## The metric on flags
+## 9.3 The metric on flags
 
 An *event* is a subspace expression in $X$, with its dimension in $[0,1]$ interpreted as a probability. A finite flag $F$ is a decreasing filtration of $X$ by such expressions, with finitely many real jump levels. Its thresholds $F_{\ge a}$ range from $X$ to zero. We take them to be universally nested, using cumulative sums when they are initially nested only up to equivalence. Their dimensions are the upper tails of a probability law on the levels. Two flags $F,G$ also have a pair law, determined by
 
@@ -1120,7 +1123,7 @@ The exterior application has strict thresholds at every real level. Suppose a de
 
 For each site $y$ take $F(y)_{>a}=U_{y,-a}$. Increasing $a$ lowers the bias and gives a decreasing family. Whenever its tail dimensions have finite second moment as above, it defines a flag $F(y)$. The tip calculation gives $F(0)=0$, and equivalence of dilated labels gives $F(ty)=tF(y)$ for $t>0$. For the exterior value, the single-column calculation will identify the law at every site.
 
-## Insertion along a column curve
+## 9.4 Insertion along a column curve
 
 Write $F+G$ for twice the midpoint of $F,G$. On their two-flag grid, this is the flag of the function $(f,g)\mapsto f+g$. Shifting its arguments shifts this sum by the total shift. CAT(0) convexity makes addition $1$-Lipschitz in each argument. Given events $H_1,\ldots,H_N$ in a fixed order, start with $V_0=0$ and form $V_i=V_{i-1}+1_{H_i}$. At each step the grid of the current flag and the next indicator defines the new flag, and their pair law gives its distribution. The final flag $V=V_N$ is the *insertion sum* for this order.
 
@@ -1171,7 +1174,7 @@ Choose $t_N$ good for every test and such that the prescribed principal open has
 
 For a fixed placement of the columns, Theorem 8.1 asks for a matrix whose exterior price comes close to the sum of the individual wire budgets. The rank calculus of Section 9 gives two ways to measure what is lost. Above threshold zero we count column contributions that become linearly dependent. Below zero we count dimensions that the columns fail to supply. To turn these losses into a price, we first recover the exterior value from its threshold ranks.
 
-## Recovering price from threshold rank
+## 10.1 Recovering price from threshold rank
 
 Let $L=((A_i,y_i,\theta_i))_i$ span $E$, and write $e=\dim E$. Adjoin a supplier of all of $E$ at the tip with bias $s$, giving value $\lambda_L(s)$. Write $r_s=r_E(L-s)$ for the rank after subtracting $s$ from each original bias. By (9.1), the right derivative of $\lambda_L(s)$ is $e-r_s$. We claim that
 
@@ -1198,7 +1201,7 @@ $$
 
 Integrating the right derivative of the convex function $\lambda_L$ between these two limits gives (10.1). If $e=0$, both sides vanish.
 
-## Site flags and the barycenter
+## 10.2 Site flags and the barycenter
 
 At a site $y$ the threshold spaces $U_{y,-a}$ are nested as $a$ increases. We determine the law of the flag $F(y)$ with strict thresholds $\{F(y)>a\}=U_{y,-a}$, beginning with $E=K$. Two suppliers of $K$ at $y$ and the tip, with biases $t$ and $s$, have value $s+A(\|y\|,t-s)$. Indeed, complementary exterior degrees $p$ and $\ell-p$ give a perfect pairing of dimension $\binom{\ell}{p}$. Its price is $\|y\|\log\binom{\ell}{p}$. Taking the entropy limit and maximizing over $p/\ell$ gives the stated value. Now set $t=-a$. Subtracting the right derivative at $s=0$ from one gives
 
@@ -1226,7 +1229,7 @@ $$
 
 Each summand uses the pair law of $Q$ and the indicated site flag.
 
-## Controlling lost rank by random insertion
+## 10.3 Controlling lost rank by random insertion
 
 *Proof of Theorem 8.1.* Write $b=N/2$. At threshold $s$ each slot $i$ supplies the event $H_i(s)=\{F(y_i)>s-\theta_i\}$ of dimension $p_i(s)=\Pr_{\rm flag}(H_i(s))$. For a Vandermonde matrix $C$, let $r_s(C)$ be the rank of the image of $\bigoplus_i H_i(s)$ under its column map. Since the sites are unit, $\int_0^\infty p_i(s)\,ds=A(1,\theta_i)$. Equation (10.1) therefore expresses the star deficit exactly as
 
@@ -1309,7 +1312,7 @@ The expected deficit of the chosen matrices is therefore $O(M(1+N/q^2)\log N)$. 
 
 Theorem 8.1 chooses a Vandermonde matrix after the row sites and their prices are known. The circuit lower bound of Theorem 3.1 requires a single tensor with zero-one coefficients, specified from the integers $d$ and $w$ alone. We first group exterior copies into row letters and compress the row alphabet. The resulting tensor retains the star price to within a constant per row. We then encode its Vandermonde minors by integers so that every choice of matrix can be recovered from one binary tensor by linear maps on the rows.
 
-## Weighted prices on ordinary tensor powers
+## 11.1 Weighted prices on ordinary tensor powers
 
 Let $A$ have ordered bases on its $d$ legs, placed at $x=(x_1,\ldots,x_d)$. Give each basis letter $v$ on leg $i$ a real weight $t_i(v)$. On that leg of the grouped power $A^{\otimes\ell}$, a word has weight equal to the sum of its $\ell$ letter weights. For a weight vector $a=(a_1,\ldots,a_d)$ let $[A^{\otimes\ell}]_a$ be the sector obtained by projecting each leg onto the words of weight $a_i$. We will use the weighted price
 
@@ -1350,7 +1353,7 @@ $$
 
 A wire carrying those words from $y_i$ to $x_i$ costs at most $r_i$ times the logarithm of this number. Adding back $a_i$ cancels the factor $e^{-a_i/r_i}$. For $r_i=0$ the wire is free and $a_i\le\ell\max_{v\in V_i}t_i(v)$. Taking the maximum and dividing by $\ell$ proves Equation (11.3). ◻
 
-## A binary tensor for every placement
+## 11.2 A binary tensor for every placement
 
 **Theorem 11.2 (Packed binary witness).** For every sufficiently large even $d$, let $m=\lceil\log_2 d\rceil$ and let $w$ be an integer with $dm\le w\le d^2$. There are a $d$-leg tensor $T$ with entries in $\{0,1\}$, an alphabet $V$ with nonpositive weights $t(v)$, and a function $\mathcal F$ on $(0,\infty)$, all depending only on $d,w$. The tensor has common side $q_0$ with $w\le\log q_0\le Cw$. Its entries are computable in time polynomial in $w$.
 
@@ -1457,7 +1460,7 @@ Fix a characteristic $\chi$ admitting ports, in the sense of Section 2. The bou
 
 Throughout Part II, logarithms are to base two. A wire with $2^b$ possible labels has width $b$ bits. Unless specified to be absolute, exponents in the length estimates may depend on $\chi$ and the port constants.
 
-## The coefficient of a computation
+## 12.1 The coefficient of a computation
 
 Fix a self-delimiting binary encoding of multitape Turing-machine programs, for example by transition tables with explicit tapes and a fixed alphabet. An input $x\in\{0,1\}^n$ begins with the code of a program. Run the program with read access to all of $x$. At each step it may request a fresh private bit and branch on its value. Give each branch $n^{100}$ simulated steps. A valid halt returns $+1$, $-1$ or $0$, and a malformed program, an error or a timeout contributes zero. The encoding admits deterministic universal simulation with polynomial overhead.
 
@@ -1477,7 +1480,7 @@ $$
 
 The resulting polynomial has polynomial size and degree before the Boolean sum. The same construction over each field yields (12.1).
 
-## Batches and border circuits
+## 12.2 Batches and border circuits
 
 A bit network contracts local tensors by summing products over paired bit indices. A ternary equality tensor can pass the same bit to several factors. The *volume* counts tensors and wires, including one wire for each unpaired exterior index. A network is *trivalent* if each tensor has at most three incident indices, including exterior ones. Loops, parallel wires and disconnected networks are allowed.
 
@@ -1519,7 +1522,7 @@ For Theorem 12.2, the proposed small circuit supplies a table of coefficient qu
 
 Assume throughout this section that the characteristic admits ports. To enumerate a contraction directly, one assigns a bit to every wire and multiplies the entries of all tensors. The compressor replaces this enumeration by a sum in which fewer bits are shared between positions. Once those bits are fixed, each position can sum over its own indices independently. We describe the expansion from \[44, Theorems 13.1 and 12.1, Lemma 13.3\] and use it to evaluate a closed network in subexponential time. Section 14 will use the separate bounds on shared and private work.
 
-## An exact expansion with fewer shared bits
+## 13.1 An exact expansion with fewer shared bits
 
 The compressor applies to a network indexed by base vertices and lanes. The base is a directed loop-free multigraph of fixed in- and out-degree $d$, a power of two with $d\ge4$. Each pair $(u,x)$ of a base vertex and a lane $x\in\{0,1\}^h$ is a *position*. A base arc $e:u\to v$ with mask $\tau_e$ induces an actual arc from $(u,x)$ to $(v,x+\tau_e)$ in each lane, with addition bitwise modulo two. Each actual arc carries a string of bits shared by its two endpoints. The width may vary from lane to lane and may be zero. Write $P$ for the number of positions, $D$ for the maximum width and $A$ for the contraction of the factors at the positions. A factor may also depend on parameters, including advice bits.
 
@@ -1539,7 +1542,7 @@ where $z|_v$ denotes the strings on arcs incident to $v$. Each original factor m
 
 3.  A history specifies the layout before any private bits are read. Suppose $P,D\le V$ and $t=O(\log V)$. Given the initial arc widths, indexed endpoint slots and masks, a nondeterministic random-access procedure uses $O(P\operatorname{polylog}(2V))$ bit operations and guessed bits per path. Its successful paths are in bijection with admissible histories. At each level the procedure records the fields, slices and ties needed for the local sums, and a description of each map test of length $\operatorname{polylog}(2V)$. These records can be accessed by address.
 
-## Evaluating closed networks
+## 13.2 Evaluating closed networks
 
 The application to integer multiplication in \[47\] uses both the cost of evaluating the contraction and the cost of constructing its formula.
 
@@ -1603,7 +1606,7 @@ At the smaller public cap $T_-$, the RAM may issue *private jobs*. Each job supp
 
 The first construction uses only Boolean predicates and does not require port admission. In the second, compression leaves enough public time for additional $\operatorname{poly}(w)$ work per original processor. Both diagonal arguments will call the first construction on a supplied description that includes the actual program and advice. For this reason its generator must reproduce the literal pins as well as the pairings.
 
-## Encoding a random access trace
+## 14.1 Encoding a random access trace
 
 Both constructions use the same encoding of a RAM trace as a trivalent Boolean network. For a tick cap $U$ between $T_-$ and $T_+\operatorname{poly}(w)$, it has one satisfying assignment per accepting path. Specified final memory reads may be tested against supplied bits or exposed as outputs. We use the guess-and-check representation of nondeterministic computations \[17\] and a sorting-based memory check \[2\].
 
@@ -1613,7 +1616,7 @@ Use $O(U)$ rows, rounded up to a power of two, allowing $O(U)$ final reads. Put 
 
 Index a gate and each of its slots by row, phase (including comparator layer), local operation and bit number. The bitonic recursion gives the partner rows and comparator directions. Thus a row’s size parameters, index and incident literal bits suffice to generate all its gates, pins, links and designated outputs in $\operatorname{poly}(w)$ time. The whole network costs $O(U\operatorname{poly}(w))$ to generate. Its links are determined before any memory addresses are guessed. All word-cost exponents here are independent of the program, $b$ and $\rho$.
 
-## Wiring the smaller clock
+## 14.2 Wiring the smaller clock
 
 *Proof of Theorem 14.1(1).* The wiring has two tasks. It checks a public trace and sends each private job in that trace to one processor. To supply the jobs in fixed positions, augment the public computation with a stream in a separate address space inaccessible to the simulated program. Write the stream in consecutive chunks of $J=\lfloor n/8\rfloor$ bits. Each job record has a start bit, a fixed-width length and the data bits. Before starting a job, open a new chunk if the largest allowed record would not fit. Zero-pad the unused part of each chunk. For large $n$ a maximum record uses less than half a chunk, so each closed chunk, apart from the last one, is at least half full. No job crosses a chunk boundary.
 
@@ -1631,7 +1634,7 @@ $$
 
 processors. For fixed $b$, take $\rho$ small enough that this is less than $R$ and pin the remaining processors to return one. Generating the trace, packing it in order and listing its pins and pairs costs $Rn\operatorname{poly}(w)$ ticks. On contraction, a valid trace has one extension to the public checking bits. The chunk processors count all independent choices of accepting private paths. Their product gives precisely the number of completions of that public path. ◻
 
-## Compressing the larger clock
+## 14.3 Compressing the larger clock
 
 *Proof of Theorem 14.1(2).* Set $U=T_+$. We put its verification trace on the cyclic butterfly of Theorem 13.1, using the fixed XOR links to generate the wiring within the smaller public budget \[44, Section 16.2\].
 
@@ -1734,7 +1737,7 @@ $$
 
 Here $0<\sigma<\rho$ and $w$ is the word length from Section 14. Thus $M^C=o(R)$ for every fixed $C$. The coefficient vector of $P_n^*$ is defined over the prime field. The border hypothesis holds over its algebraic closure, since the kernels of the circuit coefficient maps commute with field extension, as in Section 3.
 
-## One table for all circuits of a given size
+## 16.1 One table for all circuits of a given size
 
 A coefficient query at $x\in\{0,1\}^n$ asks for the coefficient of $\prod_i Z_{i,x_i}$. We parametrize the entire degree-$n$ output, including the coefficients outside this set. The recursive form of the parametrization will allow all $R$ processors to answer their queries within the larger clock.
 
@@ -1753,7 +1756,7 @@ To encode a particular circuit, evaluate its degree-zero gate components first. 
 
 Expand the recursion before specializing any parameter. Each summand corresponds to an ordered full binary tree with $n$ leaves. At each internal node choose a split and two child slots. At each leaf choose an input variable. A tree therefore contributes a product of $2n-1$ parameters. There are fewer than $4^n$ tree shapes, each with at most $(n+s+2)^{O(n)}$ labelings. Collecting terms gives the asserted norm bound, including multiplicities when two trees yield the same monomial. ◻
 
-## Counting a coefficient of the contraction
+## 16.2 Counting a coefficient of the contraction
 
 Fix the private machine of Theorem 14.1(2) and the $R$-processor wiring of Theorem 14.1(1). The public description $D$, including its code, uses at most $R/10$ active words. Set all other description words to zero. Write $F_D(y)$ for the contraction with these pins when each processor with input $x$ contributes the coordinate $y_x$ indexed by $\prod_i Z_{i,x_i}$. In particular $F_D(c)=Z(D)$, the genuine completed success count, for the full coefficient vector $c$ of $P_n^*$.
 
@@ -1797,7 +1800,7 @@ $$
 
 Here $Z$ lists all $2n$ paired input variables and $\nu$ ranges over *every* monomial of degree $n$. The closure of the coefficient image contains $c$, interpreted over the algebraic closure of the prime field as in Section 16. The number $h\ge1$ is polynomial, and each $Y_\nu$ has degree at most $d=2n-1$ and, when nonzero, coefficient $\ell^1$-norm of polynomial bit length. The clock defining $U_n^*$ gives the same bit bound for the entries of $c$.
 
-## Specialization in characteristic zero
+## 17.1 Specialization in characteristic zero
 
 To read a boundary value by residues we will work in positive characteristic. In characteristic zero we can choose a prime separately for each $n$. The prime must preserve the closure membership and have bit length small enough for the processors.
 
@@ -1815,7 +1818,7 @@ The constants of the fixed identities lie in a fixed number field and are integr
 
 In the diagonal argument the compressor identities were chosen over the prime field in Section 13. Their characteristic-zero constants are rational, so the specialization above places them in $\mathbb F_p$. The original layouts therefore give the same contraction identities over $\mathbb F_p$, whether or not this new characteristic admits ports. In fixed positive characteristic we keep the original prime and constants. In both cases write $\mathcal K=\overline{\mathbb F}_p$ and let $E_0$ be a finite field containing the constants, of degree over $\mathbb F_p$ bounded independently of $n$. For the prime-field choices we can take $E_0=\mathbb F_p$.
 
-## Equations for the branch
+## 17.2 Equations for the branch
 
 Lehmkuhl and Lickteig for tensors, and Bürgisser for circuits, used the degree of the graph of a parameter map to bound the order of approximation \[12, 32\]. Guo, Saxena and Sinhababu give the corresponding classical bounded-degree approximation for approximate polynomial satisfiability over arbitrary fields \[24, Theorem 4.2\]. Here we need a separable curve parameter $t$ and equations that the processors can evaluate in polynomial time.
 
@@ -1883,7 +1886,7 @@ In particular, this holds for $A=F(Y(X))$ of degree at most $L$, with $F$ over $
 
 The entries of $\Omega$ will be residues of test differentials on the curve, followed by a field trace. If $A$ has boundary value $z\in\mathbb F_p$, then $A^q-z=(A-z)^q$ vanishes to order at least $q$ for every $p$-power $q$. For a test differential $\eta$ with pole order less than $q$, it follows that $A^q\eta$ and $z\eta$ have the same residue. The Cartier operator converts this observation into a rule linear in $A$, through the identity $C_q(A^q\eta)=A C_q(\eta)$. Speyer represented transitions of finite automata by related operators on curve differentials. Bridy used this interpretation to bound the number of states \[9, Proposition 3.8 and Theorem 1.2\]. Here the tests must admit matrix entries that a counting path can evaluate in the coordinates of the given curve equations.
 
-## From the local coordinate to the curve equations
+## 18.1 From the local coordinate to the curve equations
 
 Write $x=(x_1,\ldots,x_h)$ for the coordinate functions on the geometric curve and $K=E(t,x)$ for the field they generate over $E$. It is finite over $E(t)$. Indeed, each $x_i$ is algebraic over $\overline{\mathbb F}_p(t)$, and only finitely many algebraic constants occur in a defining equation for it. Restrict the chosen valuation to $K$ and normalize its value group to $\mathbb Z$. Its residue field $\kappa$ is finite, since the place lies over $t=0$ in a finite function field extension. The residues of $Y(x)$ are still $c$.
 
@@ -1937,7 +1940,7 @@ $$
 
 Multiply by $f\prod_i g_i^{q-1}$ and apply Cartier. In the ambient coordinates its coefficient becomes $\Lambda_q(f\prod_i g_i^{q-1})$. In the series coordinates the factor $\prod_i y_i^{q-1}$ shifts the constant term of $f(\widetilde x,t)/J(\widetilde x,t)$ to $y^{(q-1)\mathbf1}$. This term alone contributes to the constant $y$-coefficient after Cartier. Since $dt=t'(s)ds$, that coefficient times $ds$ is $C_q(f(x,t)\eta_0)$. In the ambient calculation it is $\Lambda_q(f\prod_i g_i^{q-1})(x,t)\eta_0$. This yields (18.2). ◻
 
-## A finite family of test differentials
+## 18.2 A finite family of test differentials
 
 We need a family large enough to detect a nonzero residue, whose span is stable under each combined operation $\eta\mapsto a x^\mu C_q(\eta)$ with $|\mu|\le L$. Set $S=\sum_i\deg g_i$, $H=4(L+S+2)$, and take the box of monomials
 
@@ -1968,7 +1971,7 @@ We show that the box contains a test with nonzero traced residue. Choose a trace
 
 The exponents of $f_0$ need not yet lie in $\mathcal B$. Apply Lemma 18.2 with a $p$-power $Q$ larger than the absolute values of all these exponents. The polynomial $\Lambda_Q(f_0\prod_i g_i^{Q-1})$ is supported in $\mathcal B$ by the same exponent bound, and its traced residue against $\eta_0$ is still one. Expand its coefficients in the chosen basis of $E$. At least one of the resulting entries $\Omega(b,f)$ is nonzero. The power $Q$ and the local functions $w,s$ serve only to prove this existence. The matrix entries below use the uniform power $q$ and the curve equations.
 
-## The matrix action and its entry counts
+## 18.3 The matrix action and its entry counts
 
 *Proof of Lemma 18.1.* In row $(b,f)$ of $W_{a,\mu}$, enter the coefficients of (18.3) in the basis $b'f'$, with columns indexed by $(b',f')$. The support bound makes this a square matrix over $\mathbb F_p$. Multiplication by $a$ after extraction makes the row $\mathbb F_p$-linear in $a$. By Lemma 18.2, the $(b,f)$ entry on the left of (18.1), with evaluations on the curve understood, is
 

@@ -961,17 +961,12 @@ We call a subset of a CAT(0) space *convex* if it contains the midpoints of its 
 
 **Lemma C.4** (standard facts on CAT(0) spaces). Let $Y$ be a CAT(0) space.
 
-(a) For $x,v\in Y$ and $t\in[0,1]$ exactly one point $\gamma(t)$ has the distances $t|xv|$ from $x$ and $(1-t)|xv|$ from $v$, and $|z\gamma(t)|^2\le(1-t)|zx|^2+t|zv|^2-t(1-t)|xv|^2$ for every $z\in Y$. We write $[x,v]$ for the set of these points, the geodesic segment from $x$ to $v$, and we call $\gamma(t)$ the point at $t$ on $[x,v]$.
-
-(b) For $x,v,y,u\in Y$ we have $|xv|^2+|yu|^2\le|xu|^2+|yv|^2+2|xy||uv|$. In particular the squared diagonals of the quadrilateral with the consecutive vertices $x,y,v,u$ add up to at most its squared sides, that is, $|xv|^2+|yu|^2\le|xy|^2+|yv|^2+|vu|^2+|ux|^2$, and if there is equality, then opposite sides are equal.
-
-(c) Points $x_1,\ldots,x_n$ of $Y$, $n\ge1$, have a barycenter $b$, the minimizer of $y\mapsto\sum_i |yx_i|^2$, and $\sum_i |yx_i|^2\ge n|yb|^2+\sum_i |bx_i|^2$ for all $y\in Y$. If $b'$ is the barycenter of $x'_1,\ldots,x'_n$, then $n|bb'|\le\sum_i |x_i x'_i|$.
-
-(d) Let $F\subseteq Y$ be nonempty, closed and convex. Every $y\in Y$ has a nearest point $Py$ in $F$, and $|yq|^2\ge|y,Py|^2+|Py,q|^2$ for all $q\in F$.
-
-(e) Finite $L^2$ products of copies of $Y$ are CAT(0).
-
-(f) Flat rectangles. Suppose that $|xy|=|uv|=\delta$ and $|xu|=|yv|=h$, that both diagonals of the quadrilateral $x,y,v,u$ have the squared length $\delta^2+h^2$, and that $a\in[x,u]$ and $b\in[y,v]$ have $|xa|=sh$ and $|yb|=th$. Then $|ab|^2=\delta^2+h^2(s-t)^2$.
+- (a) For $x,v\in Y$ and $t\in[0,1]$ exactly one point $\gamma(t)$ has the distances $t|xv|$ from $x$ and $(1-t)|xv|$ from $v$, and $|z\gamma(t)|^2\le(1-t)|zx|^2+t|zv|^2-t(1-t)|xv|^2$ for every $z\in Y$. We write $[x,v]$ for the set of these points, the geodesic segment from $x$ to $v$, and we call $\gamma(t)$ the point at $t$ on $[x,v]$.
+- (b) For $x,v,y,u\in Y$ we have $|xv|^2+|yu|^2\le|xu|^2+|yv|^2+2|xy||uv|$. In particular the squared diagonals of the quadrilateral with the consecutive vertices $x,y,v,u$ add up to at most its squared sides, that is, $|xv|^2+|yu|^2\le|xy|^2+|yv|^2+|vu|^2+|ux|^2$, and if there is equality, then opposite sides are equal.
+- (c) Points $x_1,\ldots,x_n$ of $Y$, $n\ge1$, have a barycenter $b$, the minimizer of $y\mapsto\sum_i |yx_i|^2$, and $\sum_i |yx_i|^2\ge n|yb|^2+\sum_i |bx_i|^2$ for all $y\in Y$. If $b'$ is the barycenter of $x'_1,\ldots,x'_n$, then $n|bb'|\le\sum_i |x_i x'_i|$.
+- (d) Let $F\subseteq Y$ be nonempty, closed and convex. Every $y\in Y$ has a nearest point $Py$ in $F$, and $|yq|^2\ge|y,Py|^2+|Py,q|^2$ for all $q\in F$.
+- (e) Finite $L^2$ products of copies of $Y$ are CAT(0).
+- (f) Flat rectangles. Suppose that $|xy|=|uv|=\delta$ and $|xu|=|yv|=h$, that both diagonals of the quadrilateral $x,y,v,u$ have the squared length $\delta^2+h^2$, and that $a\in[x,u]$ and $b\in[y,v]$ have $|xa|=sh$ and $|yb|=th$. Then $|ab|^2=\delta^2+h^2(s-t)^2$.
 
 ## Appendix D. The two cases
 
@@ -1789,9 +1784,8 @@ A run of a program never multiplies by the constants of a circuit but only *name
 
 **Definition K.1.** Let $R$ be a commutative $A$-algebra. An *accelerator* at scale $v$ with constants $\xi_1,\xi_2,\ldots$ from $R$ and exponent bound $B$ is a program $D$ with the following two properties.
 
-(i) On every instance $z$ with $|z|\le v^{H-32}$ all runs of $D$ halt, the accepting runs halt within $v^{H-16}$ steps, and every name in the tally of an accepting run stands for a power $\xi_l^{2^i}$ with $i<B$.
-
-(ii) If moreover $z$ is $v^H$-plain, then the *value* of $D$ on $z$ is $\operatorname{sum}(z)$, where the value is the sum, over the accepting runs, of the weight of the run times the powers that its tally names, each taken as often as it is named.
+- (i) On every instance $z$ with $|z|\le v^{H-32}$ all runs of $D$ halt, the accepting runs halt within $v^{H-16}$ steps, and every name in the tally of an accepting run stands for a power $\xi_l^{2^i}$ with $i<B$.
+- (ii) If moreover $z$ is $v^H$-plain, then the *value* of $D$ on $z$ is $\operatorname{sum}(z)$, where the value is the sum, over the accepting runs, of the weight of the run times the powers that its tally names, each taken as often as it is named.
 
 The constants sit at the leaves of a binary trie with $Q$ nodes, and names are paths: the name of $\xi_l^{2^i}$ is the path from the root to the leaf of $\xi_l$, followed by $1^i0$. The accelerator is *of size* $s$ if $Q$ and the size of $D$ are at most $s$ and, with $\beta=\lg(\max(v^H,s))$, the height of the trie is at most $\beta^2$ and $B\le\beta^3$.
 

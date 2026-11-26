@@ -8,15 +8,17 @@ We prove that VP differs from VNP over every field. The lower bound holds for bo
 
 # Contents
 
-1. Introduction (PDF p. 2)
-2. The hinge (PDF p. 4)
-3. Stretch theorem and reduction (PDF p. 6)
-4. Evaluation on the boundary: slicing to a curve (PDF p. 7)
-5. Reading a boundary value with residues (PDF p. 11)
-6. Architecture of replay (PDF p. 14)
-7. A geometry for iterating the saving (PDF p. 18)
-8. Clearing exterior links (PDF p. 22)
-9. Assembling the programs (PDF p. 23)
+| | |
+| :--- | ---: |
+| 1 Introduction | 2 |
+| 2 The hinge | 4 |
+| 3 Stretch theorem and reduction | 6 |
+| 4 Evaluation on the boundary: slicing to a curve | 7 |
+| 5 Reading a boundary value with residues | 11 |
+| 6 Architecture of replay | 14 |
+| 7 A geometry for iterating the saving | 18 |
+| 8 Clearing exterior links | 22 |
+| 9 Assembling the programs | 23 |
 
 # 1 Introduction
 
