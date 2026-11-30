@@ -1453,144 +1453,194 @@ mark {
   }
 }
 
-/* The collection root: one heading over a two-column spread, appended after the Library shelf's
-   index.css. The entrance is always dark: a near-black matte field and two closely related paper
-   surfaces joined by a hairline, so the pair reads as one opened spread rather than two tiles.
-   OpenAI is neutral charcoal with pewter; Anthropic is warm charcoal with muted clay. Type stays
-   the shelf's (serif titles and reading prose, sans labels and controls).
+/* The collection root, appended after the Library shelf's index.css. A calm dark entrance: the
+   title, one line saying what the site is, and the two papers side by side. Each card shows the
+   paper's own first page (rendered from the PDF it links), publisher and title, the summary's first
+   sentence, Read paper and the PDF with its page count. The rest of the summary is a fold under its
+   card, on the page ground, so opening one moves nothing in the other card.
 
-   Both heads share one grid row and the two closed summaries the next. Below 52em the
-   heads stack first and the summaries follow, in the same order as the keyboard stops.
-
-   Contrast on each surface: ink 14:1 or better, muted labels 7:1 or better, the clay publisher
-   label 6:1. Accent rules are never the only carrier of meaning. */
+   Type matches the readers: STIX Two Text for titles and prose, Source Sans 3 for labels and
+   controls. OpenAI is neutral charcoal with pewter; Anthropic is warm charcoal with muted clay.
+   Contrast on each surface: ink 14:1 or better, muted text 7:1 or better, accent labels 6:1. */
 
 html:has(.paper-cards),
 body:has(.paper-cards) {
   color-scheme: dark;
-  background: #0e0e0f;
+  background: #0f0e0e;
+}
+
+body:has(.paper-cards) main {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
 }
 
 .intro {
-  --field: #0e0e0f;
   --field-ink: #ecebe8;
-  --edge: var(--radius-l);
+  --field-muted: #b5b1aa;
+  --field-hair: #2a2826;
   box-sizing: border-box;
   width: 100%;
-  max-width: calc(68rem + 2 * var(--space-5));
+  max-width: calc(74rem + 2 * var(--space-6));
   margin-inline: auto;
-  padding: clamp(var(--space-7), 13vh, 9.5rem) clamp(var(--space-4), 4vw, var(--space-5))
-    var(--space-8);
+  padding: clamp(var(--space-6), 9vh, 8rem) clamp(var(--space-4), 4vw, var(--space-6));
   color: var(--field-ink);
 }
 
 .intro h1 {
   margin: 0;
   color: var(--field-ink);
-  font-size: var(--fs-display);
+  font-size: clamp(2.25rem, 1.5rem + 2vw, 3.25rem);
   font-weight: 500;
-  letter-spacing: -0.012em;
+  line-height: 1.1;
+  letter-spacing: -0.014em;
   text-wrap: balance;
+}
+
+.intro__lede {
+  max-width: 38em;
+  margin: var(--space-3) 0 0;
+  color: var(--field-muted);
+  font-family: var(--font-serif);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .paper-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1px;
-  margin: clamp(var(--space-6), 5.5vh, var(--space-7)) 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-rows: auto auto;
+  column-gap: clamp(var(--space-4), 2vw, var(--space-6));
+  margin-top: clamp(var(--space-6), 6vh, var(--space-8));
 }
 
+/* Two subgrid rows: the panel (equal heights, actions on one line across the pair) and the fold. */
 .paper-card {
-  --surface: #17181a;
+  --surface: #18191b;
   --ink: #e8e9eb;
-  --muted: #a9adb3;
-  --accent: #8e949c;
+  --muted: #b0b4ba;
   --accent-text: #b3b8bf;
-  --hair: color-mix(in oklab, var(--ink) 11%, var(--surface));
-  color: var(--ink);
+  --hair: color-mix(in oklab, var(--ink) 12%, var(--surface));
+  --hair-strong: color-mix(in oklab, var(--ink) 26%, var(--surface));
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
 }
 
 .paper-card[data-paper="anthropic"] {
-  --surface: #1c1a17;
+  --surface: #1d1a17;
   --ink: #ece6dd;
-  --muted: #b9b0a5;
-  --accent: #b97f63;
-  --accent-text: #cf9a7f;
+  --muted: #bdb4a8;
+  --accent-text: #d29e83;
 }
 
-.paper-card__head,
-.paper-card__details {
-  min-width: 0;
+.paper-card__panel {
+  display: grid;
+  grid-template-columns: clamp(6.5rem, 4rem + 4vw, 9rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "page head"
+    "page text";
+  column-gap: clamp(var(--space-5), 2.2vw, var(--space-6));
+  padding: clamp(var(--space-5), 2.4vw, var(--space-6));
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-l);
   background: var(--surface);
   color: var(--ink);
+  transition: border-color var(--t-hover) var(--ease-out);
+}
+
+/* The first page is ink on a transparent ground; the frame is the paper. At night it stays paper,
+   an off-white well below white so it does not glare. */
+.paper-card__page {
+  grid-area: page;
+  align-self: start;
+  display: block;
+  border-radius: 2px;
+  outline: 1px solid var(--hair);
+  outline-offset: 0;
+  line-height: 0;
+  transition: outline-color var(--t-hover) var(--ease-out);
+}
+
+.paper-card__page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  background: #d6d1c7;
+  transition: background-color var(--t-hover) var(--ease-out);
 }
 
 .paper-card__head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(var(--space-5), 3vw, var(--space-7)) clamp(var(--space-5), 3vw, var(--space-7))
-    var(--space-6);
-  border-top: 2px solid var(--accent);
-}
-
-.paper-card__head[data-paper="openai"] {
-  border-top-left-radius: var(--edge);
-}
-
-.paper-card__head[data-paper="anthropic"] {
-  border-top-right-radius: var(--edge);
-}
-
-.paper-card__details[data-paper="openai"] {
-  border-bottom-left-radius: var(--edge);
-}
-
-.paper-card__details[data-paper="anthropic"] {
-  border-bottom-right-radius: var(--edge);
+  grid-area: head;
+  min-width: 0;
 }
 
 .paper-card__publisher {
   margin: 0;
   color: var(--accent-text);
   font-family: var(--font-sans);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-ui);
   font-weight: 600;
   line-height: var(--lh-tight);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .paper-card__title {
-  max-width: 21ch;
-  margin: var(--space-3) 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--ink);
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.15rem + 0.9vw, 2rem);
+  font-size: clamp(1.375rem, 1.1rem + 0.6vw, 1.75rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.008em;
   text-wrap: balance;
 }
 
-/* The least gap above the action; margin-top: auto on the action takes up the rest. */
-.paper-card__title {
-  margin-bottom: var(--space-6);
+.paper-card__text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-/* A quiet outlined action at the foot of each head; both sit on one line across the spread. */
+.paper-card__lead {
+  max-width: 34em;
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: var(--fs-card);
+  line-height: 1.6;
+  hyphens: manual;
+  text-wrap: pretty;
+}
+
+.paper-card__lead math,
+.paper-card__summary math {
+  font-size: 1.04em;
+}
+
+.paper-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin: auto 0 0;
+}
+
+/* Read paper is the card's one filled action, in its ink. */
 .paper-card__read {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
   min-height: 44px;
-  margin-top: auto;
-  padding: 0 var(--space-4);
-  border: 1px solid color-mix(in oklab, var(--ink) 30%, var(--surface));
+  padding: 0 var(--space-5);
   border-radius: var(--radius-m);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
   font-family: var(--font-sans);
   font-size: var(--fs-ui);
   font-weight: 600;
@@ -1599,41 +1649,83 @@ body:has(.paper-cards) {
   text-decoration: none;
   transition:
     background-color var(--t-hover) var(--ease-out),
-    border-color var(--t-hover) var(--ease-out),
     transform var(--t-press) var(--ease-out);
 }
 
 .paper-card__read span {
-  color: var(--accent-text);
   transition: transform var(--t-hover) var(--ease-out);
 }
 
-.paper-card__read:hover {
-  border-color: color-mix(in oklab, var(--ink) 55%, var(--surface));
-  background: color-mix(in oklab, var(--ink) 6%, var(--surface));
+.paper-card__pdf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-color: var(--hair-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    text-decoration-color var(--t-hover) var(--ease-out);
 }
 
-.paper-card__read:hover span {
-  transform: translateX(2px);
+@media (hover: hover) and (pointer: fine) {
+  .paper-card__panel:hover {
+    border-color: var(--hair-strong);
+  }
+
+  .paper-card__panel:hover .paper-card__page {
+    outline-color: var(--hair-strong);
+  }
+
+  .paper-card__panel:hover .paper-card__page img {
+    background: #dfdad1;
+  }
+
+  .paper-card__read:hover {
+    background: color-mix(in oklab, var(--ink) 86%, var(--surface));
+  }
+
+  .paper-card__read:hover span {
+    transform: translateX(2px);
+  }
+
+  .paper-card__pdf:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
 }
 
 .paper-card__read:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
-.paper-card__read:focus-visible {
+.paper-card__read:focus-visible,
+.paper-card__pdf:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
-/* The summary: a short labelled fold under its own head, closed by default. */
+.paper-card__pdf:focus-visible {
+  border-radius: var(--radius-s);
+}
+
+/* The rest of the summary: optional depth under its card, on the page ground. */
 .paper-card__details {
-  padding: 0 clamp(var(--space-5), 3vw, var(--space-7));
-  border-top: 1px solid var(--hair);
+  align-self: start;
+  min-width: 0;
+  padding: var(--space-2) clamp(var(--space-5), 2.4vw, var(--space-6)) 0;
 }
 
 .paper-card__details summary {
-  padding-block: 15px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: var(--fs-ui);
@@ -1670,11 +1762,11 @@ body:has(.paper-cards) {
 
 .paper-card__details summary:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: -2px;
+  outline-offset: 2px;
   border-radius: var(--radius-s);
 }
 
-/* The publisher is in the head beside it on wide screens; narrow screens show it (below). */
+/* The publisher is named on the card beside it; the fold's label says it for screen readers. */
 .paper-card__whose {
   position: absolute;
   width: 1px;
@@ -1685,85 +1777,79 @@ body:has(.paper-cards) {
 }
 
 .paper-card__summary {
-  max-width: 34em;
-  margin: var(--space-1) 0 var(--space-6);
-  color: var(--ink);
+  max-width: 36em;
+  margin: var(--space-1) 0 var(--space-5);
+  color: color-mix(in oklab, var(--ink) 88%, var(--surface));
   font-family: var(--font-serif);
-  font-size: var(--fs-read);
+  font-size: var(--fs-base);
   line-height: 1.68;
-  hyphens: auto;
+  hyphens: manual;
   text-wrap: pretty;
 }
 
-.paper-card__summary math {
-  font-size: 1.05em;
+.paper-card ::selection {
+  background: color-mix(in oklab, var(--accent-text) 38%, transparent);
 }
 
-.paper-card__summary ::selection {
-  background: color-mix(in oklab, var(--accent) 38%, transparent);
+/* On a large monitor the whole entrance grows a step, so the pair is not a small panel in a field. */
+@media (min-width: 1800px) {
+  html:has(.paper-cards) {
+    font-size: 118.75%;
+  }
+}
+
+@media (min-width: 2400px) {
+  html:has(.paper-cards) {
+    font-size: 131.25%;
+  }
 }
 
 @media (max-width: 52em) {
+  body:has(.paper-cards) main {
+    align-items: flex-start;
+  }
+
   .intro {
-    padding-block-start: clamp(var(--space-6), 8vh, var(--space-8));
+    padding-block: clamp(var(--space-6), 7vh, var(--space-8)) var(--space-6);
   }
 
   .paper-cards {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 1px;
+    grid-template-rows: none;
+    row-gap: 0;
   }
 
-  .paper-card__head[data-paper="openai"] {
-    border-radius: var(--edge) var(--edge) 0 0;
-  }
-
-  .paper-card__head[data-paper="anthropic"] {
-    border-radius: 0 0 var(--edge) var(--edge);
-  }
-
-  .paper-card__details[data-paper="openai"] {
-    margin-top: var(--space-5);
-  }
-
-  .paper-card__details[data-paper="anthropic"] {
-    margin-top: var(--space-2);
-  }
-
-  .paper-card__details[data-paper] {
-    border: 1px solid var(--hair);
-    border-left: 2px solid var(--accent);
-    border-radius: var(--radius-m);
-  }
-
-  .paper-card__head {
-    padding-block-end: var(--space-5);
+  .paper-card__panel {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    grid-template-areas:
+      "page head"
+      "text text";
+    column-gap: var(--space-4);
+    padding: var(--space-5) var(--space-5) var(--space-5);
   }
 
   .paper-card__title {
-    margin-bottom: var(--space-5);
+    font-size: 1.3125rem;
+  }
+
+  .paper-card__lead {
+    font-size: var(--fs-base);
+    margin-bottom: var(--space-4);
   }
 
   .paper-card__details {
-    padding-inline: var(--space-4);
-  }
-
-  .paper-card__whose {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-  }
-
-  .paper-card__summary {
-    font-size: var(--fs-base);
-    margin-block-end: var(--space-5);
+    padding-inline: var(--space-2);
+    margin-bottom: var(--space-4);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .paper-card__panel,
+  .paper-card__page,
+  .paper-card__page img,
   .paper-card__read,
   .paper-card__read span,
+  .paper-card__pdf,
   .paper-card__details summary {
     transition: none;
   }
