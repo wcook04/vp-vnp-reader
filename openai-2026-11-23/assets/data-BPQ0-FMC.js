@@ -1,0 +1,1 @@
+export{c as fetchModule,p as shellResource}from"./data-TF6KSKU3.js";

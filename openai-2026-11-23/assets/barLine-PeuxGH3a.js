@@ -1,0 +1,2 @@
+import{o as e}from"./site-RrUYGK-K.js";import{t}from"./TopBar-DdPRw37H.js";var n=e(),r=null,i=0;function a(){let[e,a]=(0,n.useState)(r);return(0,n.useLayoutEffect)(()=>{let e=document.getElementById(t);if(e)return i+=1,r||(r=document.createElement(`div`),r.className=`lean-slot lean-slot--compact lean-slot--bar`,e.append(r)),a(r),()=>{--i,i===0&&(r?.remove(),r=null)}},[]),e}export{a as t};
+//# sourceMappingURL=barLine-PeuxGH3a.js.map

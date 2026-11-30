@@ -1,0 +1,2 @@
+import"./router-D2N1kiJW.js";import"./papers-BcnFZK6w.js";import"./siteName-Bd7nu8Wa.js";var e=`edition`;function t(t=window.location.href){let n=new URL(t).searchParams.get(e);return n&&/^[0-9a-f]{6,64}$/i.test(n)?n.toLowerCase():null}function n(e,t){return t.manifest_sha256.toLowerCase().startsWith(e)}export{n,t};
+//# sourceMappingURL=cite-_G-2RYty.js.map
